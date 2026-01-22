@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorting Visualizer</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="speed-control">
+    <label for="speedSlider" style="font-family: 'Fredoka'; font-weight: 700;">Animation Speed:</label>
+    <input type="range" id="speedSlider" min="10" max="1000" value="200" step="10" oninput="updateSpeed(this.value)">
+    <span id="speedValue" style="font-family: 'Fredoka';">200ms</span>
+</div>
+<div id="visualizer">
+
+    <!-- LEFT SIDE : ROBOT + PSEUDOCODE -->
+    <div id="robot-panel">
+        <img src="bot.jpg" id="robot" alt="Sorting Robot">
+
+        <div id="pseudocode"></div>
+    </div>
+
+    <!-- RIGHT SIDE : BARS -->
+    <div id="container"></div>
+
+</div>
+<button class="sort-btn" onclick="pauseSort()">⏸ Pause</button>
+<button class="sort-btn" onclick="resumeSort()">▶ Resume</button>
+
+<!-- BUTTONS -->
+<div class="row">
+   <button class="sort-btn" onclick="unlockAudio();startSort('bubble')">Bubble Sort</button>
+   <button class="sort-btn" onclick="unlockAudio();startSort('selection')">Selection Sort</button>
+   <button class="sort-btn" onclick="unlockAudio();startSort('insertion')">Insertion Sort</button>
+   <button class="sort-btn" onclick="unlockAudio();startSort('merge')">Merge Sort</button>
+   <button class="sort-btn" onclick="unlockAudio();startSort('quick')">Quick Sort</button>
+   <button class="sort-btn" onclick="unlockAudio();startSort('radix')">Radix Sort</button>
+   <button class="sort-btn" onclick="unlockAudio();startSort('counting')">Counting Sort</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
